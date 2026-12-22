@@ -36,6 +36,11 @@ Interactive OpenAPI documentation is served by FastAPI at `/docs` and `/redoc` (
 - `PATCH /api/v1/claims/{claim_id}/review`: Accept, edit, reject, or confirm ambiguity resolution for a claim.
 - `GET /api/v1/investigations/{investigation_id}/claims/readiness`: Verify accepted claims exist and no unresolved ambiguity remains.
 
+## Stage 5 Endpoints (Independent Verification Engine & Evidence Graph)
+- `POST /api/v1/investigations/{investigation_id}/verify`: Execute Modules 1–7 and deterministic decision engine; persist checks, evidence graph, and decisions.
+- `GET /api/v1/verification-runs/{run_id}`: Retrieve verification run status, checks, and decisions.
+- `GET /api/v1/investigations/{investigation_id}/evidence-graph`: Retrieve directed claim-to-evidence graph (`nodes` and `edges`).
+
 ## Cross-Cutting HTTP Conventions
 - **Correlation IDs**: Every request accepts `X-Correlation-ID` (or generates a UUIDv4) and returns `X-Correlation-ID` in the response headers.
 - **Security Headers**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control: no-store` on `/auth/*`.
