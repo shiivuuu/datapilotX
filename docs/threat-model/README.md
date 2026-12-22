@@ -5,12 +5,15 @@
 - **Tenant Boundary**: Strict isolation by `workspace_id`. No client-supplied workspace ID or role is ever trusted without server-side verification against `workspace_members`.
 - **Execution Boundary**: The FastAPI API process must never parse untrusted spreadsheets directly or execute user-uploaded Python notebooks, spreadsheet macros, or arbitrary SQL.
 
-## 2. Core Security Controls (Planned Across Stages)
-- **Authentication & Sessions (Stage 2)**: Argon2id password hashing, short-lived access tokens, rotating & revocable refresh tokens, MFA/passkey-ready design.
-- **Authorization (Stage 2)**: Server-side RBAC (`Owner`, `Admin`, `Analyst`, `Viewer`) + object-level authorization + PostgreSQL RLS defense-in-depth.
-- **File Ingestion (Stage 3)**: Short-lived upload permissions, quarantine bucket, magic-byte/signature verification, ZIP/XML bomb limits, non-root network-restricted parser workers, formula-injection neutralization on exports.
-- **AI/LLM Safety (Stage 4 & 5)**: Prompt-injection resilience in report text, strict Pydantic output schemas, deterministic verification modules required for every decision.
-- **Client Security (Stage 6 & 7)**: No privileged secrets in browser bundles or APKs; standard TLS validation; Android Keystore for token protection; CSRF protection where cookies are used; secure headers & CORS.
-- **Observability & Compliance (Stage 1, 2, 8)**: Audit logging, sensitive-data scrubbing in logs/Sentry, account and data deletion workflows, dependency and secret scanning in CI.
+## 2. Implemented Controls (Stage 2)
+- **Authentication**: Argon2id password hashing (`argon2-cffi`), short-lived JWT access tokens (`15m`), opaque SHA-256 hashed refresh tokens with family-based rotation and replay detection/revocation, single-use hashed password-reset and email-verification tokens, MFA/passkey schema (`mfa_credentials`).
+- **Authorization**: Server-side RBAC (`Owner`, `Admin`, `Analyst`, `Viewer`) in `workspaces/policies.py` and object-level `authorize_resource` checks deriving `workspace_id` from stored DB rows; privilege escalation blocked on member assignment.
+- **HTTP & Session Controls**: Security headers middleware, double-submit CSRF validation for cookie auth, strict Pydantic `extra="forbid"` request schemas, sliding-window rate limiting on auth endpoints, structured audit logging (`audit_events`) with log secret scrubbing.
 
-> **Note**: Security controls are implemented incrementally and verified at each stage gate. No claim of "unhackable" security is made.
+## 3. Honest Remaining Security Risks (To Be Addressed in Stages 3–8)
+- **In-memory rate limiter**: Currently single-node in-memory (`InMemoryRateLimiter`); multi-replica deployments require Redis-backed distributed rate limiting (Stage 8).
+- **Email delivery**: Password reset and email verification tokens are generated and stored hashed, but SMTP/transactional email delivery is not yet wired (no token is leaked in API responses).
+- **PostgreSQL RLS**: Row-level security policies are planned for PostgreSQL deployment; local tests currently run against SQLite.
+- **File ingestion & AI/LLM safety**: Quarantine storage, ZIP/XML bomb limits, isolated workers, and prompt-injection defenses are scheduled for Stages 3–5.
+
+> **Note**: No claim of "unhackable" security is made.

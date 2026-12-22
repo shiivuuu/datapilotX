@@ -6,9 +6,17 @@ from alembic import command
 from alembic.config import Config
 from app.db.session import get_db
 from app.main import create_app
+from app.security.rate_limit import rate_limiter
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
+
+
+@pytest.fixture(autouse=True)
+def _reset_rate_limiter() -> Generator[None, None, None]:
+    rate_limiter.reset()
+    yield
+    rate_limiter.reset()
 
 
 @pytest.fixture()

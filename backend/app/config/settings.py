@@ -35,6 +35,20 @@ class Settings(BaseSettings):
     s3_secret_access_key: str = ""
 
     secret_key: str = ""
+    jwt_algorithm: str = "HS256"
+    jwt_issuer: str = "datapilotx"
+    jwt_audience: str = "datapilotx-api"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 14
+    password_reset_expire_minutes: int = 30
+    email_verification_expire_hours: int = 24
+    email_verification_required: bool = False
+    auth_cookie_secure: bool = False
+
+    rate_limit_enabled: bool = True
+    rate_limit_auth_requests: int = 20
+    rate_limit_auth_window_seconds: int = 60
+
     cors_allowed_origins: str = "http://localhost:3000"
 
     log_level: str = "INFO"

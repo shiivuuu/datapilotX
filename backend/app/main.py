@@ -7,6 +7,7 @@ from app.api.v1.health import router as health_router
 from app.api.v1.router import api_v1_router
 from app.config.logging import configure_logging
 from app.config.settings import get_settings
+from app.security.middleware import CSRFMiddleware, SecurityHeadersMiddleware
 
 
 def create_app() -> FastAPI:
@@ -22,6 +23,8 @@ def create_app() -> FastAPI:
         openapi_url="/openapi.json",
     )
 
+    app.add_middleware(CSRFMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware, settings=settings)
     app.add_middleware(CorrelationIdMiddleware)
     app.add_middleware(
         CORSMiddleware,
