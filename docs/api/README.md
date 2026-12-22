@@ -29,6 +29,13 @@ Interactive OpenAPI documentation is served by FastAPI at `/docs` and `/redoc` (
 - `GET /api/v1/dataset-versions/{version_id}`: Retrieve dataset version metadata and processing status.
 - `GET /api/v1/dataset-versions/{version_id}/profile`: Retrieve profiling summary associated with version and `content_sha256`.
 
+## Stage 4 Endpoints (Claim Extraction, Decomposition & Human Review)
+- `POST /api/v1/investigations/{investigation_id}/reports/extract`: Extract structured, span-preserving claims and atomic sub-claims from report text.
+- `GET /api/v1/investigations/{investigation_id}/claims`: List extracted and manual claims for an investigation.
+- `POST /api/v1/investigations/{investigation_id}/claims`: Manually add a missing claim.
+- `PATCH /api/v1/claims/{claim_id}/review`: Accept, edit, reject, or confirm ambiguity resolution for a claim.
+- `GET /api/v1/investigations/{investigation_id}/claims/readiness`: Verify accepted claims exist and no unresolved ambiguity remains.
+
 ## Cross-Cutting HTTP Conventions
 - **Correlation IDs**: Every request accepts `X-Correlation-ID` (or generates a UUIDv4) and returns `X-Correlation-ID` in the response headers.
 - **Security Headers**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control: no-store` on `/auth/*`.
