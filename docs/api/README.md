@@ -21,6 +21,14 @@ Interactive OpenAPI documentation is served by FastAPI at `/docs` and `/redoc` (
 - `POST /api/v1/workspaces/{workspace_id}/investigations`, `GET /api/v1/investigations/{investigation_id}`, `GET /api/v1/investigations/{investigation_id}/report`
 - `GET /api/v1/claims/{claim_id}`
 
+## Stage 3 Endpoints (Secure Upload & Dataset Profiling)
+- `GET /api/v1/workspaces/{workspace_id}/datasets`: List workspace datasets.
+- `POST /api/v1/workspaces/{workspace_id}/datasets/{dataset_id}/uploads/initiate`: Validate quota/limits and issue short-lived single-purpose upload permission.
+- `PUT /api/v1/uploads/{upload_token}`: Upload raw CSV/XLSX bytes to private quarantine storage.
+- `POST /api/v1/dataset-versions/{version_id}/complete`: Trigger isolated validation, SHA-256 hashing, normalization, and profiling.
+- `GET /api/v1/dataset-versions/{version_id}`: Retrieve dataset version metadata and processing status.
+- `GET /api/v1/dataset-versions/{version_id}/profile`: Retrieve profiling summary associated with version and `content_sha256`.
+
 ## Cross-Cutting HTTP Conventions
 - **Correlation IDs**: Every request accepts `X-Correlation-ID` (or generates a UUIDv4) and returns `X-Correlation-ID` in the response headers.
 - **Security Headers**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control: no-store` on `/auth/*`.

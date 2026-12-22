@@ -74,7 +74,7 @@ datapilotX/
 - [x] **Stage 0**: Master project instructions, monorepo structure, architecture & milestone plan
 - [x] **Stage 1**: Repository, backend foundation, and database
 - [x] **Stage 2**: Authentication, authorization, and security foundation
-- [ ] **Stage 3**: Secure file upload and dataset profiling
+- [x] **Stage 3**: Secure file upload and dataset profiling
 - [ ] **Stage 4**: AI claim extraction and decomposition
 - [ ] **Stage 5**: Independent verification engine
 - [ ] **Stage 6**: Reports, dashboard, and complete web application

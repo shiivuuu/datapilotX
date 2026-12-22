@@ -33,6 +33,20 @@ class Settings(BaseSettings):
     s3_region: str = "us-east-1"
     s3_access_key_id: str = ""
     s3_secret_access_key: str = ""
+    storage_local_root: str = "./storage"
+
+    # Ingestion & Parser Security Limits
+    max_upload_bytes: int = 25 * 1024 * 1024
+    max_xlsx_uncompressed_bytes: int = 100 * 1024 * 1024
+    max_xlsx_compression_ratio: int = 100
+    max_xlsx_entries: int = 500
+    max_dataset_rows: int = 250_000
+    max_dataset_columns: int = 500
+    max_xlsx_worksheets: int = 20
+    parser_timeout_seconds: int = 30
+    workspace_storage_quota_bytes: int = 500 * 1024 * 1024
+    upload_token_expire_minutes: int = 15
+    ingestion_inline_fallback: bool = True
 
     secret_key: str = ""
     jwt_algorithm: str = "HS256"
